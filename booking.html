@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CineVerse — Seat Selection &amp; Booking" />
+  <title>Book Tickets — CineVerse</title>
+
+  <!-- Google Fonts: Cinzel (display) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Boxicons icon library -->
+  <link
+    href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- CineVerse design system (shared tokens + utilities) -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Booking page styles -->
+  <link rel="stylesheet" href="css/booking.css" />
+
+  <!-- Booking JS (deferred — runs after DOM is parsed) -->
+  <script src="js/booking.js" defer></script>
+</head>
+<body class="booking-page-body">
+
+  <!-- ── Fixed Header ─────────────────────────────────────────────── -->
+  <header class="header glass booking-header" id="booking-header">
+    <div class="container">
+      <div class="header-inner">
+
+        <!-- Left: back navigation -->
+        <a href="index.html" class="booking-hero-back">
+          <i class="bx bx-arrow-back"></i> Back to Movies
+        </a>
+
+        <!-- Center: brand logo -->
+        <div class="logo">
+          Cine<span style="color: var(--color-accent-red)">Verse</span>
+        </div>
+
+        <!-- Right: logo text (no extra nav on booking page) -->
+        <div class="header-logo">
+          CineVerse
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Booking Hero: Movie Info Strip ───────────────────────── -->
+  <section class="booking-hero" id="booking-hero">
+    <div class="container">
+      <div class="booking-hero-inner">
+
+        <!-- Poster thumbnail -->
+        <div class="booking-hero-poster-placeholder" aria-hidden="true">🎬</div>
+
+        <!-- Movie info -->
+        <div class="booking-hero-info">
+          <div class="booking-hero-tags">
+            <span class="tag">Sci-Fi</span>
+            <span class="tag">Adventure</span>
+            <span class="tag-gold tag">U/A 13+</span>
+          </div>
+          <h1 class="booking-hero-title">Interstellar Odyssey</h1>
+          <div class="booking-hero-meta">
+            <span><i class="bx bx-star" aria-hidden="true"></i> 9.1 / 10</span>
+            <span><i class="bx bx-time" aria-hidden="true"></i> 2h 49m</span>
+            <span><i class="bx bx-calendar" aria-hidden="true"></i> 15 July 2025</span>
+            <span><i class="bx bx-show" aria-hidden="true"></i> 7:30 PM</span>
+            <span><i class="bx bx-map" aria-hidden="true"></i> CineWave PVR – Screen 4</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Main content: seat map + sidebar ─────────────────────────── -->
+  <main class="container">
+    <div class="booking-layout">
+
+      <!-- Seat map column -->
+      <div class="seat-map-container" id="seat-map-section">
+        <!-- Screen indicator -->
+        <div class="screen-indicator" aria-label="Screen direction">
+          <span class="screen-bar" aria-hidden="true"></span>
+          <span class="screen-label">SCREEN THIS WAY</span>
+        </div>
+
+        <!-- Seat grid — dynamically populated by booking.js -->
+        <div class="seat-grid" id="seat-grid" role="group" aria-label="Select your seats"></div>
+
+        <!-- Seat legend -->
+        <div class="seat-legend" role="list" aria-label="Seat type legend">
+          <div class="legend-item" role="listitem">
+            <div class="legend-swatch premium" aria-hidden="true"></div>
+            <span>Premium (₹450)</span>
+          </div>
+          <div class="legend-item" role="listitem">
+            <div class="legend-swatch standard" aria-hidden="true"></div>
+            <span>Standard (₹250)</span>
+          </div>
+          <div class="legend-item" role="listitem">
+            <div class="legend-swatch occupied" aria-hidden="true"></div>
+            <span>Occupied</span>
+          </div>
+          <div class="legend-item" role="listitem">
+            <div class="legend-swatch selected" aria-hidden="true"></div>
+            <span>Selected</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking summary + checkout sidebar -->
+      <aside class="booking-sidebar" id="booking-sidebar">
+        <!-- Booking Summary — dynamically updated by booking.js -->
+        <div class="booking-summary glass" id="booking-summary">
+          <h3 class="booking-summary-title">Booking Summary</h3>
+          <div class="booking-info-row">
+            <span class="label">Movie</span>
+            <span class="value" id="summary-movie">Interstellar Odyssey</span>
+          </div>
+          <div class="booking-info-row">
+            <span class="label">Date</span>
+            <span class="value" id="summary-date">15 July 2025</span>
+          </div>
+          <div class="booking-info-row">
+            <span class="label">Showtime</span>
+            <span class="value" id="summary-showtime">7:30 PM</span>
+          </div>
+          <div class="booking-info-row">
+            <span class="label">Theatre</span>
+            <span class="value" id="summary-theatre">CineWave PVR – Screen 4</span>
+          </div>
+          <hr class="summary-divider">
+          <div class="selected-seats-list" id="selected-seats-list">
+            <p class="no-seats-msg">No seats selected yet.</p>
+          </div>
+          <div class="total-cost-row">
+            <span class="total-label">Total</span>
+            <span class="total-amount" id="total-amount">₹0</span>
+          </div>
+          <p class="price-note">Premium ₹450 • Standard ₹250</p>
+        </div>
+
+        <!-- Checkout Form — Req 15.1, 15.3, 15.4, 15.5 -->
+        <form
+          class="checkout-form glass"
+          id="checkout-form"
+          action=""
+          method="POST"
+          novalidate
+          aria-label="Checkout form"
+        >
+          <h3 class="checkout-form-title">Your Details</h3>
+
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="field-name">Full Name</label>
+            <input
+              type="text"
+              id="field-name"
+              name="name"
+              class="form-control"
+              placeholder="e.g. Arjun Mehta"
+              autocomplete="name"
+              aria-describedby="error-name"
+              aria-required="true"
+            />
+            <span class="field-error" id="error-name" aria-live="polite"></span>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="field-email">Email Address</label>
+            <input
+              type="email"
+              id="field-email"
+              name="email"
+              class="form-control"
+              placeholder="e.g. arjun@example.com"
+              autocomplete="email"
+              aria-describedby="error-email"
+              aria-required="true"
+            />
+            <span class="field-error" id="error-email" aria-live="polite"></span>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group">
+            <label for="field-phone">Phone Number</label>
+            <input
+              type="tel"
+              id="field-phone"
+              name="phone"
+              class="form-control"
+              placeholder="e.g. 98765 43210"
+              autocomplete="tel"
+              aria-describedby="error-phone"
+              aria-required="true"
+            />
+            <span class="field-error" id="error-phone" aria-live="polite"></span>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="form-group">
+            <label>Payment Method</label>
+            <div class="payment-options" role="group" aria-labelledby="payment-label" aria-describedby="error-payment">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="credit-card" />
+                <span>Credit Card</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="debit-card" />
+                <span>Debit Card</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="upi" />
+                <span>UPI</span>
+              </label>
+            </div>
+            <span class="field-error" id="error-payment" aria-live="polite"></span>
+          </div>
+
+          <!-- Seats error (shown when no seats selected on submit) -->
+          <div class="seats-error" role="alert" aria-live="assertive"></div>
+
+          <!-- Submit -->
+          <button type="submit" class="confirm-btn">Confirm Booking</button>
+        </form>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ── Confirmation Modal — populated by task 8.5 ───────────────── -->
+  <div class="confirmation-modal" id="confirmation-modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box"></div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,484 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CineVerse â€” Book premium 3D movie tickets across 20+ cities and 1000+ screens with CineWave Entertainment." />
+  <title>CineVerse â€” Premium Movie Ticket Booking</title>
+
+  <!-- Google Fonts: Cinzel (display) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Boxicons icon library -->
+  <link
+    href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- CineVerse design system + landing page styles -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Main JS (deferred â€” runs after DOM is parsed) -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Particle canvas â€” purely decorative layer behind all content -->
+  <canvas
+    id="particles"
+    style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;"
+    aria-hidden="true"
+  ></canvas>
+
+  <!-- â”€â”€ Floating Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <header class="header glass" id="main-header">
+    <div class="container">
+      <div class="header-inner">
+
+        <!-- Logo -->
+        <a href="index.html" class="header-logo">
+          <i class="bx bx-film" aria-hidden="true"></i>
+          <span><span class="text-accent-red">Cine</span>Verse</span>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#now-showing">Movies</a></li>
+            <li><a href="#premium-experience">Theatres</a></li>
+            <li><a href="#offer">Offers</a></li>
+            <li><a href="booking.html">My Bookings</a></li>
+          </ul>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <a href="booking.html" class="btn btn-secondary">Sign In</a>
+
+          <!-- Hamburger (mobile only) -->
+          <button
+            class="hamburger"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+            aria-controls="nav-links"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero, Sections, and Footer will be added in subsequent tasks -->
+
+  <!-- â”€â”€ Hero Section â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <section id="hero" class="hero" aria-label="Hero">
+
+    <!-- Parallax background layer -->
+    <div class="hero-bg" aria-hidden="true"></div>
+
+    <!-- 3D floating decorative scene -->
+    <div class="hero-3d-scene" aria-hidden="true">
+      <!-- Glowing orbs for 3D depth -->
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+      <div class="hero-orb hero-orb-4"></div>
+      <div class="hero-orb hero-orb-5"></div>
+      <!-- Floating ticket stubs -->
+      <div class="hero-ticket hero-ticket-1"></div>
+      <div class="hero-ticket hero-ticket-2"></div>
+      <div class="hero-ticket hero-ticket-3"></div>
+    </div>
+
+    <!-- Hero content -->
+    <div class="hero-content container">
+      <p class="hero-eyebrow">Now Showing Worldwide</p>
+
+      <h1 class="hero-title">
+        Your Seat for the<br>Next Great Story
+      </h1>
+
+      <p class="hero-subtitle">
+        Discover unforgettable movies, choose your perfect seat, and book
+        your cinematic experience in seconds.
+      </p>
+
+      <p class="hero-trust">
+        â­ Now showing in 120+ theaters worldwide
+      </p>
+
+      <div class="hero-ctas">
+        <a href="booking.html" class="btn btn-primary">
+          <i class="bx bx-ticket" aria-hidden="true"></i>
+          Book Tickets
+        </a>
+        <a href="#now-showing" class="btn btn-secondary">
+          <i class="bx bx-film" aria-hidden="true"></i>
+          Explore Movies
+        </a>
+      </div>
+    </div>
+
+    <!-- Floating Booking Widget -->
+    <div class="booking-widget glass" role="search" aria-label="Find showtimes">
+      <div class="booking-widget-inner">
+
+        <div class="widget-field">
+          <label for="widget-city">City</label>
+          <select id="widget-city" name="city" aria-label="Select city">
+            <option value="">Select City</option>
+            <option value="mumbai">Mumbai</option>
+            <option value="delhi">Delhi</option>
+            <option value="bangalore">Bangalore</option>
+            <option value="chennai">Chennai</option>
+            <option value="hyderabad">Hyderabad</option>
+            <option value="pune">Pune</option>
+          </select>
+        </div>
+
+        <div class="widget-field">
+          <label for="widget-movie">Movie</label>
+          <select id="widget-movie" name="movie" aria-label="Select movie">
+            <option value="">Select Movie</option>
+            <option value="interstellar-odyssey">Interstellar Odyssey</option>
+            <option value="neon-horizon">Neon Horizon</option>
+            <option value="echoes-of-tomorrow">Echoes of Tomorrow</option>
+            <option value="crimson-sky">Crimson Sky</option>
+            <option value="the-last-frontier">The Last Frontier</option>
+            <option value="void-walker">Void Walker</option>
+            <option value="stellar-drift">Stellar Drift</option>
+          </select>
+        </div>
+
+        <div class="widget-field">
+          <label for="widget-date">Date</label>
+          <input
+            type="date"
+            id="widget-date"
+            name="date"
+            aria-label="Select date"
+          />
+        </div>
+
+        <div class="widget-field">
+          <label for="widget-showtime">Showtime</label>
+          <select id="widget-showtime" name="showtime" aria-label="Select showtime">
+            <option value="">Select Time</option>
+            <option value="10:00">10:00 AM</option>
+            <option value="13:00">1:00 PM</option>
+            <option value="16:00">4:00 PM</option>
+            <option value="19:30">7:30 PM</option>
+            <option value="22:00">10:00 PM</option>
+          </select>
+        </div>
+
+        <div class="widget-submit">
+          <button
+            type="button"
+            class="btn btn-primary"
+            onclick="window.location.href='booking.html'"
+          >
+            Find Showtimes
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+  <!-- /Hero Section -->
+
+
+  <!-- â”€â”€ Now Showing Section â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <section id="now-showing" class="section" aria-label="Now Showing">
+    <div class="container">
+
+      <h2 class="section-heading reveal">Now Showing</h2>
+      <p class="section-subheading reveal">Catch the latest blockbusters on the big screen â€” book your seats before they fill up.</p>
+
+      <!-- Movie cards are injected dynamically by js/main.js renderMovieCards() -->
+      <div class="now-showing-row" role="list" aria-label="Currently showing movies">
+      </div><!-- /.now-showing-row -->
+    </div><!-- /.container -->
+  </section>
+  <!-- /Now Showing Section -->
+
+  <!-- â”€â”€ Featured Movie Section â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <section id="featured" class="section reveal" aria-label="Featured Movie">
+    <div class="container">
+      <div class="featured-inner">
+
+        <!-- Poster Column -->
+        <div class="featured-poster">
+          <div class="featured-poster-img">
+            <img
+              src="https://images.unsplash.com/photo-1446776858070-70c3d5ed6758?w=600&q=85"
+              alt="Interstellar Odyssey movie poster"
+              class="featured-poster-img-tag"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+            <div class="featured-poster-overlay">
+              <p class="featured-poster-title">Interstellar Odyssey</p>
+            </div>
+          </div>
+          <span class="featured-badge">NOW SHOWING</span>
+        </div>
+
+        <!-- Content Column -->
+        <div class="featured-content">
+          <p class="featured-eyebrow">Featured Film</p>
+
+          <h2 class="featured-title">Interstellar Odyssey</h2>
+
+          <div class="featured-meta">
+            <span>2025</span>
+            <span class="divider-dot"></span>
+            <span>2h 49m</span>
+            <span class="divider-dot"></span>
+            <span>U/A 13+</span>
+          </div>
+
+          <div class="featured-genres">
+            <span class="tag">Sci-Fi</span>
+            <span class="tag">Adventure</span>
+          </div>
+
+          <div class="featured-score">
+            â˜… 9.1 <span>/ 10 Â· Audience Score</span>
+          </div>
+
+          <p class="featured-synopsis">
+            A crew of astronauts ventures beyond the known galaxy in search of a new
+            home for humanity. Faced with impossible choices, they discover that love
+            transcends time and space. A visual and emotional masterpiece that redefines
+            the boundaries of cinema.
+          </p>
+
+          <div class="featured-cta">
+            <a href="booking.html" class="btn btn-primary neon-red">
+              <i class="bx bx-ticket" aria-hidden="true"></i>
+              Book Tickets
+            </a>
+            <a href="#" class="btn btn-secondary">
+              <i class="bx bx-play-circle" aria-hidden="true"></i>
+              Watch Trailer
+            </a>
+          </div>
+        </div><!-- /.featured-content -->
+
+      </div><!-- /.featured-inner -->
+    </div><!-- /.container -->
+  </section>
+  <!-- /Featured Movie Section -->
+
+  <!-- â”€â”€ Premium Theater Experience Section â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <section id="premium-experience" class="section" aria-label="Premium Theater Experience">
+    <div class="container">
+
+      <h2 class="section-heading reveal">Premium Theater Experience</h2>
+      <p class="section-subheading reveal">Every seat is engineered for maximum immersion â€” because great cinema deserves great surroundings.</p>
+
+      <div class="features-grid">
+
+        <!-- IMAX -->
+        <article class="feature-card glass reveal" aria-label="IMAX Experience">
+          <div class="feature-card-icon" aria-hidden="true">
+            <i class="bx bx-movie"></i>
+          </div>
+          <h3 class="feature-card-title">Immersive IMAX Experience</h3>
+          <p class="feature-card-desc">Towering screens and crystal-clear projection put you at the heart of every scene.</p>
+        </article>
+
+        <!-- Dolby Atmos -->
+        <article class="feature-card glass reveal" aria-label="Dolby Atmos Sound">
+          <div class="feature-card-icon" aria-hidden="true">
+            <i class="bx bx-headphone"></i>
+          </div>
+          <h3 class="feature-card-title">Dolby Atmos Sound</h3>
+          <p class="feature-card-desc">360-degree audio envelopes you completely, from the softest whisper to the most thunderous roar.</p>
+        </article>
+
+        <!-- Recliner Seats -->
+        <article class="feature-card glass reveal" aria-label="Premium Recliner Seats">
+          <div class="feature-card-icon" aria-hidden="true">
+            <i class="bx bx-chair"></i>
+          </div>
+          <h3 class="feature-card-title">Premium Recliner Seats</h3>
+          <p class="feature-card-desc">Sink into plush motorised recliners with personal footrests for ultimate comfort.</p>
+        </article>
+
+        <!-- Food & Drinks -->
+        <article class="feature-card glass reveal" aria-label="Gourmet Food and Drinks">
+          <div class="feature-card-icon" aria-hidden="true">
+            <i class="bx bx-drink"></i>
+          </div>
+          <h3 class="feature-card-title">Gourmet Food &amp; Drinks</h3>
+          <p class="feature-card-desc">Enjoy chef-curated bites and premium beverages delivered straight to your seat.</p>
+        </article>
+
+      </div><!-- /.features-grid -->
+    </div><!-- /.container -->
+  </section>
+  <!-- /Premium Theater Experience Section -->
+
+
+  <!-- â”€â”€ Special Offer Banner â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <section id="offer" class="offer-banner" aria-label="Special Offer">
+    <div class="offer-banner-bg" aria-hidden="true"></div>
+    <div class="container offer-banner-inner">
+
+      <div class="offer-badge reveal">
+        <i class="bx bx-purchase-tag" aria-hidden="true"></i>
+        Limited Time
+      </div>
+
+      <h2 class="offer-headline reveal">
+        ðŸŽ¬ Book 2 Tickets, Get 1 FREE!
+      </h2>
+
+      <p class="offer-description reveal">
+        This weekend only â€” grab your crew and save big. Available on all
+        Premium and IMAX shows across 120+ theatres.
+      </p>
+
+      <a
+        href="booking.html"
+        class="btn btn-offer reveal"
+        aria-label="Claim your offer and go to booking page"
+      >
+        <i class="bx bx-gift" aria-hidden="true"></i>
+        Claim Your Offer
+      </a>
+
+    </div>
+  </section>
+  <!-- /Special Offer Banner -->
+
+
+  <!-- â”€â”€ Footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <footer class="footer" role="contentinfo" aria-label="Site footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <!-- Column 1: About / Brand -->
+        <div class="footer-col footer-brand">
+          <a href="index.html" class="footer-logo" aria-label="CineVerse home">
+            <i class="bx bx-film" aria-hidden="true"></i>
+            <span><span class="text-accent-red">Cine</span>Verse</span>
+          </a>
+          <p class="footer-tagline">
+            Your gateway to unforgettable cinematic experiences across
+            120+ theatres nationwide.
+          </p>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-col">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links" aria-label="Quick links navigation">
+            <li><a href="#now-showing">Movies</a></li>
+            <li><a href="#premium-experience">Theatres</a></li>
+            <li><a href="#offer">Offers</a></li>
+            <li><a href="booking.html">My Bookings</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Social Media -->
+        <div class="footer-col">
+          <h3 class="footer-heading">Follow Us</h3>
+          <ul class="footer-links footer-social-list" aria-label="Social media links">
+            <li>
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow CineVerse on Facebook"
+              >
+                <i class="bx bxl-facebook" aria-hidden="true"></i>
+                Facebook
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow CineVerse on Twitter / X"
+              >
+                <i class="bx bxl-twitter" aria-hidden="true"></i>
+                Twitter / X
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow CineVerse on Instagram"
+              >
+                <i class="bx bxl-instagram" aria-hidden="true"></i>
+                Instagram
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 4: App Download -->
+        <div class="footer-col">
+          <h3 class="footer-heading">Get the App</h3>
+          <p class="footer-app-desc">Book tickets in seconds from your phone.</p>
+          <div class="footer-app-badges">
+            <a
+              href="#"
+              class="app-badge"
+              aria-label="Download on the App Store"
+            >
+              <i class="bx bxl-apple" aria-hidden="true"></i>
+              <span>
+                <small>Download on the</small>
+                App Store
+              </span>
+            </a>
+            <a
+              href="#"
+              class="app-badge"
+              aria-label="Get it on Google Play"
+            >
+              <i class="bx bxl-play-store" aria-hidden="true"></i>
+              <span>
+                <small>Get it on</small>
+                Google Play
+              </span>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- /.footer-grid -->
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <hr class="footer-divider" aria-hidden="true" />
+        <p class="footer-copyright">
+          &copy; 2025 CineWave Entertainment. All rights reserved.
+        </p>
+      </div>
+
+    </div><!-- /.container -->
+  </footer>
+  <!-- /Footer -->
+
+
+</body>
+</html>
+
